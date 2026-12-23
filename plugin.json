@@ -1,7 +1,7 @@
 {
   "name": "prd-agent",
-  "version": "1.0.0",
-  "description": "Interactive, gap-eliminating PRD discovery agent that interviews passive and active builders in adaptive rounds and produces an execution-ready Agent Handoff Pack (PRD.md, ROADMAP_TASKS.md, CONTRACTS.md).",
+  "version": "1.1.0",
+  "description": "Interactive, gap-eliminating PRD discovery agent that interviews passive and active builders in adaptive rounds and produces a human-readable, execution-ready Agent Handoff Pack (PRD.md, ROADMAP_TASKS.md, CONTRACTS.md).",
   "author": "Asharuu",
   "license": "MIT",
   "repository": "https://github.com/Asharuu/PRD-Agent.git"

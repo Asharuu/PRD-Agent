@@ -1,234 +1,268 @@
-# PRD Document Blueprint (`docs/prd/PRD.md`)
+# PRD Document Blueprint (`docs/prd/PRD.md`) — v1.1
 
-> Authoring template for `prd-agent`. Produce a complete, concrete, zero-ambiguity PRD in the user's preferred language (Indonesian or English; keep technical terms in English). Replace every `<placeholder>` with real, project-specific specifications. Never leave silent `"TBD"` entries—route unresolved items to Section 11.
+> Authoring template for `prd-agent`.
+> **Golden Rule of Readability:** Write `PRD.md` in crisp, plain language that a non-technical stakeholder can read effortlessly—short sentences, real user scenarios, plain tables (`Selesai jika` / `Done when`), and zero raw JSON/SQL walls (put heavy API/DDL/env schemas in `CONTRACTS.md`).
+> **Transparency Rule:** Mark every unconfirmed number, quota, price, or default rule inline with **`[Usulan]`** (Indonesian) or **`[Proposed]`** (English), and track every unresolved question in Section 13 with a **`Decide before`** milestone.
 
 ```markdown
 # PRD — <Project Name>
 
-| Field | Value |
+| | |
 | :--- | :--- |
 | **Version** | `v1.0` |
 | **Date** | `<YYYY-MM-DD>` |
-| **Project Mode** | `<Greenfield | Brownfield (extends existing codebase)>` |
-| **Target Platform** | `<Web | Mobile | Desktop | Cross-Platform>` |
-| **Discovery Intensity** | `<Quick | Standard | Deep Audit>` |
-| **Status** | `<Draft — Awaiting Sign-Off | Approved for Build>` |
+| **Team & Mode** | `<e.g., 1 person (solo) | 3-person team>` · `<Greenfield | Brownfield>` |
+| **Target MVP** | `<e.g., 4 weeks>` |
+| **Target Platform** | `<Web (Mobile-First 360px+) | Desktop Web | Mobile | Cross-Platform>` |
+| **Status** | `<Draft — Awaiting Review | Approved for Build>` |
+
+> **[Proposed] / [Usulan]** marks numbers or rules not yet locked by you—adjust freely. Open questions are tracked in [Section 13: Open Decisions](#13-open-decisions--assumptions). Technical API/DB/Env contracts live in [CONTRACTS.md](./CONTRACTS.md) and execution tasks live in [ROADMAP_TASKS.md](./ROADMAP_TASKS.md).
 
 ---
 
-## 1. Executive Overview & North Star
+## 1. Executive Summary
 
-### 1.1 Problem Statement & Current Workaround
-- **Core Problem:** <Concrete pain point being solved.>
-- **Current Workaround:** <How users solve it today and why it breaks down.>
-
-### 1.2 Product Goal & Value Proposition
-- <1–2 crisp sentences on the primary outcome and why users prefer this over the workaround.>
-
-### 1.3 First-Win Activation Moment
-- <The single concrete action a new user must complete successfully on their first open.>
-
-### 1.4 Measurable Success KPIs (v1)
-| Metric | Baseline / Current | v1 Target | How It Is Measured |
-| :--- | :--- | :--- | :--- |
-| `<e.g., Order recording time>` | `<e.g., ~3 min manual>` | `<e.g., < 30 sec>` | `<Event / DB timestamp>` |
-| `<e.g., Weekly active usage>` | `<N/A>` | `<e.g., >= 5 days/week>` | `<Auth/activity log>` |
+<2 short, plain-language paragraphs explaining what the product is, who it serves, how the core loop works, and how it sustains/monetizes (if applicable). Zero buzzwords.>
 
 ---
 
-## 2. Users, Roles & AuthZ Matrix
+## 2. Problem & Reference Benchmarks
 
-### 2.1 User Personas & Scale
-- **Scale & Tenancy Model:** `<Solo | Single-Org / Single-Outlet | Multi-Tenant SaaS (Workspace-isolated) | Public + Admin>`
-- **Personas:**
-  - **<Role A>:** <Primary goal, frequency of use, device context.>
-  - **<Role B>:** <Primary goal, frequency of use, device context.>
+> *(Optional validation note)* Validate these core assumptions with `<5–10>` target users before `<Week 2 / public launch>`.
 
-### 2.2 Role-Permission Matrix (AuthZ)
-| Resource / Action | `<Role A>` | `<Role B>` | `<Public / Unauth>` | Scope / Isolation Rule |
+- **<Actor A>:** <Concrete pain point with current workaround.>
+- **<Actor B>:** <Concrete pain point with current workaround.>
+- **<Existing alternative gap>:** <Why current workarounds fail.>
+
+### Reference Benchmarks *(Omit only if internal utility with zero external reference)*
+| Reference | What We Borrow | How We Differentiate |
+| :--- | :--- | :--- |
+| `<Competitor / App A>` | `<Proven flow or mechanic>` | `<Clear product differentiation>` |
+| `<Competitor / App B>` | `<Pricing or UX pattern>` | `<Clear product differentiation>` |
+
+---
+
+## 3. Goals & Scope Boundary
+
+### Primary Goals (v1)
+1. <Concrete, user-observable goal 1 (e.g., "Sellers can publish a listing from mobile in under 2 minutes").>
+2. <Concrete, user-observable goal 2.>
+3. <Validation/business goal 3 (e.g., "Prove real demand for X before monetizing").>
+
+### Existing Foundation *(Brownfield only — omit for Greenfield)*
+- <Existing modules, auth, DB, and components that MUST remain intact.>
+
+### Out of Scope for MVP (Not Built in v1)
+- `<Excluded feature 1>` — *Reason / target phase (e.g., Phase 2 / Phase 3).*
+- `<Excluded feature 2>` — *Reason.*
+
+---
+
+## 4. Users, Scenarios & Access Matrix (AuthZ)
+
+### Roles & Needs
+| Role | Primary Need | Key Permissions |
+| :--- | :--- | :--- |
+| `<Visitor / Public>` | `<Browse without friction>` | `<View, search, filter>` |
+| `<Member / Staff>` | `<Core action>` | `<All visitor rights + create/manage own records>` |
+| `<Verified / Premium Tier>` *(if any)* | `<Trust or extended privilege>` | `<Badge / special actions>` |
+| `<Admin>` | `<Keep platform safe with limited time>` | `<Review queues, moderation, dynamic config>` |
+
+### Concrete User Scenarios
+- <1-sentence realistic story of Persona A using the app.>
+- <1-sentence realistic story of Persona B using the app.>
+- <1-sentence realistic story of Persona C using the app.>
+
+### Role-Permission Matrix (AuthZ)
+| Resource / Action | `<Role A>` | `<Role B>` | `<Admin>` | `<Public>` | Server-Side Scope / Isolation Rule |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `<e.g., Listings (Read)>` | `All active` | `All active` | `All` | `All active` | `<Hide hidden/deleted; mask contact if unauth>` |
+| `<e.g., Listings (Edit/Delete)>` | `Own only` | `Own only` | `All` | `None` | `<owner_id = session.user.id or admin>` |
+| `<e.g., Admin Config / Review>` | `None` | `None` | `All` | `None` | `<role = 'admin' verified on server>` |
+
+---
+
+## 5. Product Principles & Business Rules
+
+### Product Principles (Decision Tie-Breakers)
+- **<Principle 1>:** <Clear 1–2 sentence rule explaining the trade-off and why.>
+- **<Principle 2>:** <Clear 1–2 sentence rule.>
+- **<Principle 3>:** <Clear 1–2 sentence rule.>
+
+### Numbered Business Rules & Monetization *(Tailor or omit monetization if pure free/internal)*
+- **R1.** <Exact, unambiguous rule (quota, duration, eligibility, or config without code deploy).>
+- **R2.** <Exact rule on edits after approval, expiry, or category restrictions.>
+- **R3.** <Pricing / token / billing rule + transparency rule (mark unconfirmed numbers with `[Proposed]`/`[Usulan]`).>
+
+*(Optional Unit Economics Sanity Check — include whenever pricing/tokens/subscriptions exist:)*
+| Monthly Volume Scenario | Estimated Gross Revenue | Key Scaling Caveat |
+| :--- | :--- | :--- |
+| `<e.g., 100 paid items>` | `<Rp... / $...>` | `<e.g., Before payment gateway fee>` |
+| `<e.g., 500 paid items>` | `<Rp... / $...>` | `<e.g., Review slot capacity or pricing>` |
+
+---
+
+## 6. Core User Flows, State Machines & Edge Cases
+
+### 6.1 Core User Flows (Plain Language)
+- **<Flow 1 — First-Win Flow>:** <Step A> → <Step B> → <Step C> → <Outcome>.
+- **<Flow 2 — Secondary / Review / External Entry Flow>:** <Step A> → <Step B> → <Outcome>.
+
+### 6.2 Entity State Machines *(Include for every stateful entity)*
+**Entity:** `<e.g., Listing / Order / Boost Request / Reputation Claim>`
+
+| Current State | Trigger / Action | Allowed Role | Next State | Guard Rules & Side Effects |
 | :--- | :--- | :--- | :--- | :--- |
-| `<e.g., Products (Read)>` | `All` | `All` | `Published only` | `<tenant_id = user.tenant_id>` |
-| `<e.g., Products (Write)>` | `CRUD` | `None` | `None` | `<Admin only>` |
-| `<e.g., Orders (Create/Read)>` | `All` | `Own only` | `None` | `<owner_id = user.id>` |
+| `draft` / `submitted` | `approve` | `Admin` | `active` | `<Set expiry timer; notify owner>` |
+| `active` | `edit_critical_field` | `Owner` | `in_review` | `<Re-enter review; preserve external post>` |
+| `active` | `expire (TTL)` | `System` | `expired` | `<Hide from search; keep permanent ID intact>` |
 
----
-
-## 3. Scope Boundary (MVP v1 vs Out-of-Scope)
-
-### 3.1 Existing Foundation *(Brownfield only — omit for Greenfield)*
-- <Already implemented modules, auth, DB, and components that MUST be preserved.>
-
-### 3.2 In-Scope (MVP v1)
-- `<Feature Group 1>` — <1-line scope summary>
-- `<Feature Group 2>` — <1-line scope summary>
-
-### 3.3 Explicit Non-Goals / Out-of-Scope (Deferred to v2+)
-- `<Deferred Feature 1>` — *Reason: <why excluded from v1>*
-- `<Deferred Feature 2>` — *Reason: <why excluded from v1>*
-
----
-
-## 4. Core Features & Acceptance Criteria
-
-> Group features by delivery phase. Every feature must have a concrete Goal and testable Acceptance Criteria (`Selesai bila`).
-
-### Phase 1: <Phase Name — First-Win Vertical Slice>
-#### F-01: <Feature Name> `[P0]`
-- **Goal / Tujuan:** <Single concrete user/business outcome.>
-- **Acceptance Criteria / Selesai bila:**
-  - [ ] <Testable behavior 1 with exact input/output or UI result.>
-  - [ ] <Testable behavior 2 including validation or error feedback.>
-  - [ ] <Testable behavior 3 including persistence/permission check.>
-
-#### F-02: <Feature Name> `[P0]`
-- **Goal / Tujuan:** ...
-- **Acceptance Criteria / Selesai bila:**
-  - [ ] ...
-
-### Phase 2: <Phase Name>
-#### F-03: <Feature Name> `[P1]`
-...
-
----
-
-## 5. User Flows, State Machines & Edge-Case Matrix
-
-### 5.1 Core User Journeys
-1. **<Primary Journey Name (e.g., First-Win Flow)>:**
-   1. <Step 1>
-   2. <Step 2>
-   3. <Step 3 → Expected end state>
-2. **<Secondary Journey Name>:**
-   ...
-
-### 5.2 Entity State Machines *(Include for every stateful entity)*
-**Entity:** `<e.g., Order / Ticket / Submission>`
-
-| Current State | Trigger / Action | Allowed Role | Next State | Side Effects / Guard Rules |
-| :--- | :--- | :--- | :--- | :--- |
-| `draft` | `submit` | `Member` | `pending` | `<Validate required fields; lock edits>` |
-| `pending` | `approve` | `Admin` | `active` | `<Log audit event; send notification>` |
-| `pending` | `expire (TTL 24h)` | `System` | `expired` | `<Release reserved stock/slot>` |
-
-### 5.3 Edge-Case, Concurrency & Error Handling Matrix
+### 6.3 Edge-Case, Concurrency & Failure Matrix
 | Scenario / Failure Mode | System Behavior & Invariant | User-Facing Feedback |
 | :--- | :--- | :--- |
-| `<Double submit / duplicate webhook>` | `<Idempotency key / unique constraint prevents duplicate record>` | `<Return existing result or disable button while pending>` |
-| `<Concurrent update / stock race>` | `<Atomic DB transaction / optimistic version check>` | `<Clear conflict message + prompt to refresh>` |
-| `<Delete parent referenced by history>` | `<Soft-delete (archived_at) or block delete with 409>` | `<Explain item is archived/in-use>` |
-| `<External service down / timeout>` | `<Graceful fallback + retry/manual resend queue>` | `<Actionable retry message; never lose user input>` |
+| `<Double-submit / duplicate webhook>` | `<Idempotency key / unique constraint prevents duplicate>` | `<Disable button while submitting; return existing result>` |
+| `<Concurrent update / quota race>` | `<Atomic DB transaction / optimistic lock>` | `<Clear conflict message + prompt to refresh>` |
+| `<Account or parent delete>` | `<Hide contact/listings; preserve historical integrity/IDs>` | `<Explain what is hidden vs retained>` |
+| `<External API down / rate-limited>` | `<Queue for retry + manual fallback available>` | `<Clear status message; never lose user input>` |
 
 ---
 
-## 6. UI/UX Direction & Screen Inventory
+## 7. Functional Requirements
 
-### 6.1 Visual & Interaction Direction
-- **Primary Screen Archetype:** `<Dense Dashboard | Wizard/Form | Operational Workspace | E-Commerce/Catalog | Mobile Field App>`
-- **Target Viewports:** `<Desktop 1280px+ / Tablet 768px / Mobile 360px+>`
-- **Key UX Rules:** <e.g., tabular numbers for currency/KPIs, max 1 primary CTA per view, keyboard-accessible forms, WCAG AA contrast.>
+> **P0** = Must ship at MVP launch. **P1** = Phase 2 (after P0 stabilizes). **P2** = Phase 3 (monetization/scale).
+> Every requirement uses a unique ID and a concrete, testable **`Done when` / `Selesai jika`** condition.
 
-### 6.2 Screen-to-Feature Traceability
-| Screen / Route | Allowed Roles | Mapped Features | Primary Action (CTA) | Empty / Onboarding State |
+### 7.1 <Module A — e.g., Accounts & Auth>
+| ID | Priority | Requirement | Done When (`Selesai jika`) |
+| :--- | :--- | :--- | :--- |
+| `AK-1` | `P0` | <Concrete capability> | <Testable verification condition> |
+| `AK-2` | `P0` | <Concrete capability> | <Edge case covered, e.g., spoofed domain rejected> |
+
+### 7.2 <Module B — Core Domain>
+| ID | Priority | Requirement | Done When (`Selesai jika`) |
+| :--- | :--- | :--- | :--- |
+| `CR-1` | `P0` | <Concrete capability> | <Testable verification condition> |
+
+### 7.3 Trust, Safety & Moderation *(Mandatory whenever users can register, post, comment, or transact)*
+| ID | Priority | Requirement | Done When (`Selesai jika`) |
+| :--- | :--- | :--- | :--- |
+| `MD-1` | `P0` | <Report / flag abuse with reason> | <One account can report the same target only once> |
+| `MD-2` | `P0` | <Auto-hide threshold / daily rate limit> | <Threshold enforced server-side; clear message shown> |
+| `MD-3` | `P0` | <Forum rules, ToS & Privacy Policy pages> | <Consent link visible at registration> |
+
+- **Prohibited / Gray-Area Policy:** <Explicitly define forbidden items/behaviors and clarify any gray areas so moderation is unambiguous.>
+
+---
+
+## 8. Pages, UI Direction & Required States
+
+- **Visual & Responsive Direction:** `<e.g., Mobile-first 360px+, max 1 primary CTA per view, WCAG AA contrast, keyboard-accessible forms, tabular numbers for prices/metrics.>`
+
+| Page / Route | Allowed Roles | Mapped IDs | Primary Action (CTA) | Empty / First-Run State |
 | :--- | :--- | :--- | :--- | :--- |
-| `/login` | `Public` | `F-01` | `Sign In` | `N/A` |
-| `/dashboard` | `Admin, Staff` | `F-02, F-03` | `<Primary CTA>` | `<Guided setup / empty prompt + CTA>` |
+| `/` | `All` | `CR-1` | `<Primary CTA>` | `<Invite first action / seed content>` |
+| `/admin` | `Admin` | `MD-1..3` | `<Review Queue>` | `<Clean "All caught up" state>` |
 
-### 6.3 Required UI States (Mandatory Across All Data Views)
-- **Loading:** Skeletons or inline spinner (no layout shift).
-- **Empty:** Contextual explanation + single primary CTA (or seed/demo toggle).
-- **Error:** Non-destructive error banner with retry action.
-- **Validation:** Inline field-level error messages without wiping valid inputs.
+- **Mandatory UI States Across All Data Views:** `Loading` (skeleton/no layout shift), `Empty` (clear prompt + 1 CTA), `Error` (non-destructive banner + retry), and `Validation` (inline errors without clearing valid fields).
 
 ---
 
-## 7. System Architecture & Integrations
+## 9. Non-Functional Requirements & Operational Readiness
 
-### 7.1 High-Level Architecture
+- **Mobile & Accessibility:** `<Full functionality at 360px width; WCAG AA text contrast; full keyboard navigation.>`
+- **Performance:** `<e.g., Main screen renders <= 2.5s on 4G; uploaded images compressed client/server-side.>`
+- **Security & Privacy:** `<Server-side AuthZ on every mutation; upload MIME/size validation; EXIF GPS metadata stripped; sensitive proofs private & auto-deleted after retention window.>`
+- **Data Integrity:** `<Exact integer minor units for money/fractional tokens; UTC storage; permanent non-reused IDs.>`
+- **Backup & Recovery:** `<Daily automated DB backup, restore tested at least once before public launch.>`
+
+---
+
+## 10. System Architecture, Tech Stack & Verified Platform Limits
+
+### 10.1 High-Level Architecture & Data Summary
 ```mermaid
 flowchart LR
-    Client["Web / Mobile Client"] --> App["Application / API Layer"]
-    App --> Auth["Auth & Session Guard"]
+    Client["Web / Mobile Client"] --> App["App & API Layer"]
+    App --> Auth["Auth & Role Guard"]
     App --> DB["Primary Database"]
-    App --> Ext["External Services (Optional)"]
+    App --> Storage["Object Storage (Optional)"]
+    App --> Ext["External APIs (Optional)"]
 ```
 
-### 7.2 Critical Flow Sequence
-```mermaid
-sequenceDiagram
-    actor User
-    participant UI as "Client UI"
-    participant API as "Backend / Server Action"
-    participant DB as "Database"
-    User->>UI: "Trigger primary action"
-    UI->>API: "Validated payload + session"
-    API->>DB: "Atomic transaction"
-    DB-->>API: "Committed record"
-    API-->>UI: "200 OK + updated state"
-```
+*(Full ER details, column constraints, API payloads, and `.env.example` live in [CONTRACTS.md](./CONTRACTS.md). Summarize key stack choices below:)*
 
-### 7.3 External Integrations & Fallback Strategy
-| Service / Provider | Purpose | Failure / Rate-Limit Fallback | Env Keys Required |
-| :--- | :--- | :--- | :--- |
-| `<e.g., Resend / WA Gateway>` | `<Transactional notifications>` | `<Persist failed job; allow manual resend in UI>` | `NOTIFY_API_KEY` |
-
----
-
-## 8. Data Model & Invariants
-
-### 8.1 Entity-Relationship Diagram
-```mermaid
-erDiagram
-    USERS ||--o{ RECORDS : owns
-    USERS {
-        uuid id PK
-        string email UK
-        string role
-        timestamp created_at
-    }
-    RECORDS {
-        uuid id PK
-        uuid user_id FK
-        string status
-        timestamp created_at
-    }
-```
-
-### 8.2 Core Tables / Collections & Invariants
-*(Detailed column types, constraints, and indexes live in `CONTRACTS.md` when generated; summarize core entities and invariants here.)*
-- **Money / Numeric Precision:** `<e.g., Store IDR/cents as BIGINT integer; never FLOAT.>`
-- **Timezone Policy:** `<e.g., Store all timestamps in UTC; render in Asia/Jakarta (WIB).>`
-- **Historical Snapshots:** `<e.g., Snapshot unit_price & product_name on line items at creation.>`
-- **Deletion Policy:** `<e.g., Soft-delete via deleted_at on master entities; hard-delete forbidden on financial records.>`
-
----
-
-## 9. Security, Privacy & Operational Readiness
-
-- **Authentication & Session Policy:** `<JWT/cookie settings, password hashing, session revocation rules.>`
-- **Authorization Enforcement:** `<Server-side role + ownership/tenant checks on every endpoint/action; RLS if applicable.>`
-- **Input & File Upload Validation:** `<Schema validation (Zod/Pydantic), allowed MIME types, max file size, signed URLs.>`
-- **PII & Audit Logging:** `<What counts as PII, masking rules, which mutations write to audit_logs.>`
-- **Non-Functional Targets (NFR):** `<e.g., p95 API < 300ms, initial scale < 5k users / 100k rows, responsive 360px–1440px.>`
-- **Seed Data & Onboarding Readiness:** `<Initial admin user, default roles/categories/settings created by seed script.>`
-- **Deployment & Backup Topology:** `<Hosting platform, migration command, daily DB backup/snapshot plan.>`
-
----
-
-## 10. Tech Stack & Rationale
-
-| Layer | Technology | Rationale |
+| Layer | Choice | Rationale |
 | :--- | :--- | :--- |
-| **Frontend** | `<Framework + Styling>` | `<Why it fits constraints & team>` |
-| **Backend / API** | `<Runtime / Framework>` | `<Why it fits>` |
-| **Database & ORM** | `<DB + ORM/Migration tool>` | `<Why it fits>` |
-| **Auth** | `<Auth solution>` | `<Why it fits>` |
-| **Deployment** | `<Hosting / CI>` | `<Why it fits budget & scale>` |
+| **Frontend** | `<Choice>` | `<Why it fits team/timeline>` |
+| **Backend / API** | `<Choice>` | `<Why it fits>` |
+| **Database & Storage** | `<Choice>` | `<Why it fits>` |
+| **Auth** | `<Choice>` | `<Why it fits>` |
+| **Hosting** | `<Choice>` | `<Why it fits budget & backup needs>` |
+
+### 10.2 Verified External Platform Constraints *(Include whenever integrating third-party platforms/APIs)*
+> Verified as of `<YYYY-MM-DD>` against official docs (cite links when available):
+- **<Platform Name>:** <Hard limit 1 (rate limit, media format, uneditable fields, token expiry) + our concrete workaround / manual-first fallback.>
 
 ---
 
-## 11. Assumptions, Risks & Open Decisions Register
+## 11. Success Metrics & Cold-Start Launch Plan
 
-| ID | Category | Assumption / Risk | Impact if Wrong | Status / Owner |
-| :--- | :--- | :--- | :--- | :--- |
-| `A-01` | `<Scope / Data / Infra>` | `<Explicitly list every inferred or skipped decision>` | `<Low / Medium / High — concrete effect>` | `<Confirmed / Needs Review>` |
+### North Star Metric
+- **<Single primary metric>:** <Why this proves both sides/core value are genuinely alive.>
+
+### 30-Day Launch Targets
+| Metric | Target | Notes |
+| :--- | :--- | :--- |
+| `<North Star metric>` | `<e.g., 30%>` `[Proposed]` | `<How tracked>` |
+| `<Active adoption metric>` | `<e.g., 100 active items>` | `<How tracked>` |
+| `<Operational SLA metric>` | `<e.g., 90% reports reviewed < 24h>` | `<Admin log>` |
+
+### Cold-Start / Pre-Launch Supply Strategy
+- <Concrete plan to avoid launching to an empty app (e.g., seed 30 real items from early users, or provide guided sample data).>
+
+---
+
+## 12. Phased Roadmap, Graduation Triggers & Cut Plan
+
+| Phase | Core Scope | Start When (`Mulai jika`) |
+| :--- | :--- | :--- |
+| **MVP (v1)** | All `P0` requirements + manual-first ops | Now (`<target timeline>`) |
+| **Phase 2** | `P1` trust, automation & UX enhancements | MVP is stable in real use |
+| **Phase 3** | `P2` monetization / scale features | `<Data-driven trigger, e.g., >= 10 requests/week for 4 weeks>` `[Proposed]` |
+
+- **Schedule Cut / Fallback Rule:** <Explicitly name which `P0` nice-to-haves can slip by 1 week if time runs out—and which items (e.g., AuthZ, Moderation) MUST NEVER be cut.>
+
+*(Granular vertical-slice tasks, `blockedBy` dependencies, and the Coding-Agent Kickoff Prompt live in [ROADMAP_TASKS.md](./ROADMAP_TASKS.md).)*
+
+---
+
+## 13. Open Decisions & Assumptions
+
+| # | Open Question / `[Proposed]` Item | Recommendation | Decide Before |
+| :--- | :--- | :--- | :--- |
+| `1` | `<Unresolved policy, domain, pricing, or ops question>` | `<Pragmatic default>` | `<Week 1 / Pre-Launch / Phase 3>` |
+
+---
+
+## 14. Risks & Legal / Policy Checks
+
+| Risk | Impact | Mitigation |
+| :--- | :--- | :--- |
+| `<Cold start / empty app>` | `High` | `<Pre-seed real data; launch incentives>` |
+| `<Fraud / spam / abuse / gaming>` | `High` | `<Verification, rate limits, moderation queue, anti-collusion>` |
+| `<Solo dev / admin bottleneck (bus factor)>` | `Medium` | `<Strict P0 scope, manual fallback, backup reviewer>` |
+| `<Brand / affiliation confusion or policy risk>` | `Medium` | `<Independent disclaimer, no official logos, clear content boundaries>` |
+
+- **Legal & Compliance Checks Before Launch:** <List applicable checks such as personal data protection (e.g., UU PDP / GDPR), platform registration, e-commerce/electronic balance rules if monetized. *Note: This document is not legal advice.*>
+
+---
+
+## 15. Launch Readiness Checklist (`Siap diluncurkan jika`)
+
+- [ ] Every `P0` requirement passes its **`Done when` / `Selesai jika`** condition.
+- [ ] A first-time user can complete the First-Win flow on `<mobile 360px / primary device>` without assistance.
+- [ ] Unauthorized users are proven unable to mutate others' records or access admin routes (server-side verified).
+- [ ] Critical end-to-end flows (including moderation/reporting, external integration or manual pack, and backup restore test) have been executed end-to-end.
+- [ ] Rules, Terms of Service, and Privacy Policy pages are live (where applicable).
+- [ ] Cold-start seed / initial content is populated and ready for real visitors.
 ```

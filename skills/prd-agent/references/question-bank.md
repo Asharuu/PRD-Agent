@@ -1,121 +1,121 @@
-# PRD-Agent Question Bank & Blind-Spot Engine
+# PRD-Agent Question Bank & Blind-Spot Engine (v1.1)
 
-> On-demand reference for `prd-agent`. Use this bank to compose sharp, domain-specific multiple-choice rounds (`3–4` questions per round) and eliminate blind spots across all 10 dimensions.
+> On-demand reference for `prd-agent`. Use this bank to compose sharp, domain-specific multiple-choice rounds (`3–4` questions per round) and close product, policy, operational, and engineering blind spots across all 12 dimensions.
 
 ---
 
 ## How to Use This Bank
-1. **Never ask questions verbatim like a robot.** Adapt wording, examples, and options directly to the user's domain (e.g., for a laundry POS say *"order cucian & berat kg"*, not *"primary business entity"*).
-2. **Always lead with `(Recommended)`** on the pragmatic best default for passive users, and ensure every option represents a real architectural trade-off—not filler.
-3. **Skip what is already answered** by the user's prompt or existing repo; promote skipped slots to **Part B (Domain Pack)** or **Part C (Blind-Spot Stress Tests)**.
+1. **Adapt to plain, domain-specific language.** Never ask robotic abstract questions. Say *"lapak / pesanan / siswa"* instead of *"primary business entity"*.
+2. **Always lead with `(Recommended)`** on the pragmatic best default for passive users, and make every option a genuine trade-off.
+3. **Skip what is already answered** by the prompt or existing repo; replace skipped slots with **Part B (Domain Packs)** or **Part C (15 Blind-Spot Stress Tests)**.
+4. **Respect solo/small-team reality:** Whenever timeline is tight (`<= 4–6 weeks` or solo dev), actively offer **manual-first / concierge MVP** options over heavy Day-1 automation.
 
 ---
 
-## Part A: Core 10-Dimension Question Bank (By Round)
+## Part A: Core 12-Dimension Question Bank (By Round)
 
-### Round 1 — Core Value, Problem & MVP Scope (Dimensions 1 & 4)
-*Goal: Turn a fuzzy idea into a concrete product thesis with a hard v1 boundary.*
+### Round 1 — Problem, Benchmarks, Team/Timeline & MVP Scope (Dimensions 1 & 3)
+*Goal: Anchor real user pain, competitor differentiation, team/timeline reality, and a hard v1 boundary.*
 
 | Dim | Focus | Sample Question (EN / ID) | What It Unlocks in PRD | Concrete Option Patterns |
 |---|---|---|---|---|
-| **D1** | Current Workaround & Pain | *"How do users solve this today, and what hurts most?"* / *"Saat ini masalah ini diselesaikan pakai apa, dan bagian mana yang paling bikin repot?"* | Problem statement, value prop, migration/import needs | Manual spreadsheet/Excel · Chat WhatsApp/notes · Existing paid tool (too expensive/complex) · Nothing yet (brand new workflow) |
-| **D3** | First-Win Activation Moment | *"When a user opens the app for the very first time, what single action MUST succeed immediately?"* / *"Saat pertama kali dibuka, 1 aksi apa yang paling penting langsung berhasil?"* | Phase 1 vertical slice, landing screen priority | Login & see key KPI summary · Create/record first item/order · Browse & submit/checkout · Import existing data & get instant output |
-| **D4** | Strict MVP v1 vs Out-of-Scope | *"Which core modules MUST be in v1, and what should we deliberately leave for v2?"* / *"Modul apa saja yang wajib ada di MVP v1? (Sisanya kita kunci sebagai Out-of-Scope v2 agar fokus)"* | Hard MVP boundary, prevents v1 scope creep | Multi-select domain-specific 4–6 modules (mark top 3 as essential core) |
-| **D1** | Retention & Success Metric | *"What brings users back regularly, and how will you measure success?"* / *"Apa pemicu user balik buka aplikasi lagi, dan apa ukuran sukses v1?"* | North Star KPI, notification/habit loop | Daily operational necessity · Weekly/monthly reports & alerts · Faster completion time · Customer conversion/revenue |
+| **D1** | Current Workaround & Pain | *"How do users solve this today, and what hurts most?"* / *"Saat ini masalah ini diselesaikan pakai apa, dan bagian mana yang paling bikin repot?"* | Problem statement, value prop, early validation plan | Manual spreadsheet/Excel · Chat group / WhatsApp / Story · Menfess / social accounts · Existing paid tool (too costly/complex) · Brand-new workflow |
+| **D1** | Competitor / Reference Benchmark | *"Are there existing apps/services you want to borrow from—and what will you do differently?"* / *"Ada aplikasi/layanan rujukan yang ingin ditiru sebagian—dan apa pembeda utamanya?"* | Reference table (`Copy vs Differentiate`), pricing anchor | Mention 1–2 direct references + core differentiator · Inspired by general category (e.g., Notion/Tokopedia/MyFess) · Internal tool replacing manual SOP (no public competitor) |
+| **D3** | Team Size, Timeline & First-Win | *"What is your team size, target MVP timeline, and the single First-Win action that MUST work on Day 1?"* / *"Tim berapa orang, target MVP berapa minggu, dan 1 aksi pertama apa yang wajib langsung berhasil?"* | Reality-checked timeline, Phase 1 vertical slice, cut plan | Solo dev (2–4 weeks, strict MVP) · Small team 2–3 devs (4–8 weeks) · No strict deadline (quality first) + specific First-Win action |
+| **D3** | Strict MVP v1 vs Out-of-Scope | *"Which core modules MUST ship in v1, and what should we deliberately defer to Phase 2/3?"* / *"Modul apa yang wajib masuk MVP v1, dan mana yang sengaja ditunda ke Fase 2/3?"* | Hard MVP boundary, Out-of-Scope list, prevents scope bloat | Multi-select 4–6 domain-specific modules (tag top 3 as essential P0 core) |
 
-*(If the user's intensity mode is unclear, include a lightweight mode selector in Round 1: `Standard (3–4 rounds, Recommended)` / `Quick (1–2 rounds)` / `Deep Audit (4–5 rounds)`.)*
+*(Include an intensity selector in Round 1 only if unclear: `Standard 3–4 rounds (Recommended)` / `Quick 1–2 rounds` / `Deep Audit 4–5 rounds`.)*
 
 ---
 
-### Round 2 — Actors, AuthZ, Data & Core Flows (Dimensions 2, 3 & 5)
-*Goal: Define who uses the system, data ownership boundaries, how data enters, and how records move through states.*
+### Round 2 — Users, Principles, Business Rules & Flows (Dimensions 2, 4, 5 & 6)
+*Goal: Lock roles, product principles, monetization/business rules, data ingestion, and core status lifecycles.*
 
 | Dim | Focus | Sample Question (EN / ID) | What It Unlocks in PRD | Concrete Option Patterns |
 |---|---|---|---|---|
-| **D2** | Actors, Scale & Tenancy | *"Who will use this app and at what organizational scale?"* / *"Siapa saja penggunanya dan bagaimana skala/struktur datanya?"* | Personas, tenancy model (single-user / single-org / multi-tenant), RLS design | Solo / personal · 1 internal team or 1 outlet (Admin + Staff) · Multi-branch / Multi-tenant SaaS (isolated workspaces) · Public users/customers + Admin portal |
-| **D7** | Access Control (AuthZ) | *"How should login and permissions work across roles?"* / *"Bagaimana aturan login & pembagian hak akses antar peran?"* | Auth method, Role-Permission Matrix, public vs protected routes | Email/Password + RBAC · Google/OAuth + Magic Link · No login for public view, Admin login only · Invite-only workspace with strict owner/member scopes |
-| **D5** | Data Ingestion & Source of Truth | *"How does data enter the system?"* / *"Dari mana data utama masuk ke dalam aplikasi?"* | Input UX, parser/webhook/sync architecture | Manual UI forms · Manual + CSV/Excel bulk import/export · External API / webhook sync · User file uploads (PDF/image) + AI extraction |
-| **D6** | Core Entity Lifecycle | *"Does your main record follow a multi-step status flow (e.g., Draft → Pending → Approved → Completed)?"* / *"Apakah data utamanya punya alur status bertahap (mis. Draft → Proses → Selesai/Batal)?"* | State machine table, valid transitions, role gates per transition | Simple CRUD (no complex status) · Linear workflow (3–5 statuses) · Branching workflow with approvals/rejections/expiry · Real-time queue/booking slots |
+| **D4** | Actors, Scale & Trust Tier | *"Who can sign up and what roles/trust tiers exist?"* / *"Siapa saja yang boleh daftar/pakai, dan apakah ada pembagian peran atau verifikasi khusus?"* | Personas + scenarios, tenancy model, AuthZ matrix, verification badges | Solo / personal · Internal team (Admin + Staff) · Open registration + Verified badge (e.g., campus/org email) · Multi-tenant SaaS workspaces · Public browse + member actions + Admin |
+| **D2** | Product Principles & Monetization | *"Is this free, freemium, paid, or free-at-launch then paid later? Any core product principles we must never break?"* / *"Modelnya gratis penuh, berbayar langsung, atau gratis saat peluncuran lalu berbayar setelah ramai? Ada prinsip produk yang tidak boleh dilanggar?"* | Product Principles section, business rules (`F1..`, `T1..`), Phase 3 graduation trigger, unit economics | Free forever / internal tool · Free core + paid boost/featured (free at launch → paid via token/subscription once proven) · Paid SaaS tiers from Day 1 · Transaction fee / commission |
+| **D6** | Data Ingestion & Permanent IDs | *"How does data enter the system, and do records need human-friendly shareable IDs (e.g., `LU-1024`, `INV-001`)?"* / *"Bagaimana data masuk ke sistem, dan apakah butuh kode/ID unik yang mudah dibagikan (mis. `LU-1024`)?"* | Input UX, shareable link/OG preview, permanent ID invariant | Manual mobile-first form · Manual + CSV/Excel import · External API / webhook · File upload + AI extraction |
+| **D7** | Core Entity Lifecycle | *"Does your main record go through a multi-step status flow (e.g., Draft → Review → Active → Sold/Expired)?"* / *"Apakah entitas utamanya punya alur status bertahap (mis. Ditinjau → Aktif → Dipesan → Terjual/Berakhir)?"* | State machine table, valid transitions, role gates, auto-expiry | Simple CRUD · Linear workflow (3–5 states) · Review/approval queue + auto-expiry · Booking/order lifecycle with cancellations |
 
 ---
 
-### Round 3 — Blind-Spot Stress Test (Dimensions 5, 6, 7, 8 & 9)
-*Goal: Surface edge cases, concurrency bugs, failure modes, and security/data invariants BEFORE coding starts.*
+### Round 3 — Blind-Spot, Policy & Platform Stress Test (Dimensions 7, 8, 9 & 11)
+*Goal: Catch abuse, legal/brand landmines, external API quirks, concurrency bugs, and cold-start failure BEFORE coding starts.*
 
 | Dim | Focus | Sample Question (EN / ID) | What It Unlocks in PRD | Concrete Option Patterns |
 |---|---|---|---|---|
-| **D6** | Edge Cases, Conflicts & Cancellations | *"What should happen on tricky edge cases (concurrent edits, expired/cancelled transactions, deleting a parent item still referenced in history)?"* / *"Bagaimana aturan sistem saat terjadi kasus rawan (2 orang edit bersamaan, transaksi batal/expired, atau hapus data yang sudah dipakai di riwayat)?"* | Edge-case matrix, locking/idempotency, soft-delete vs restrict | Soft-delete + immutable history snapshots · Optimistic locking / stock reservation + auto-expiry · Strict block delete if referenced · Last-write-wins (acceptable for solo/low-contention) |
-| **D8** | External Integrations & Fallbacks | *"Which external services are needed, and what should happen if one is slow or down?"* / *"Layanan eksternal apa yang terhubung, dan apa fallback-nya jika sedang gangguan/limit?"* | Integration contracts, retry/queue strategy, graceful degradation | None in v1 (self-contained) · Payment gateway / manual transfer proof · Email / WhatsApp notifications (retry + manual resend) · AI/LLM API (timeout + fallback message/model) · Object storage (S3/R2/Supabase Storage) |
-| **D7** | Sensitive Data, Privacy & Audit | *"Does the app store sensitive data (PII, money, private docs) requiring audit logs or retention rules?"* / *"Apakah ada data sensitif (keuangan, identitas/PII, dokumen rahasia) yang butuh audit trail atau aturan keamanan khusus?"* | Security section, audit_logs table, masking/encryption, upload limits | Standard auth + encrypted transit · Audit trail for all admin/financial mutations · File type/size validation + private signed URLs · Strict tenant isolation (RLS) + PII masking |
-| **D9** | First-Run Empty State & Onboarding | *"When a brand-new user logs in with zero data, what should they see?"* / *"Saat user baru pertama kali masuk dan datanya masih kosong, apa yang harus tampil?"* | Onboarding flow, empty-state UI spec, seed script requirements | Guided setup checklist / quick-start modal · Pre-loaded sample/demo data (one-click clear) · Clean empty state with 1 clear primary CTA · Admin pre-seeds master data before inviting users |
+| **D8** | Moderation, Anti-Abuse & Policy Lines | *"If users can post, comment, or submit claims, how do we stop spam, scams, fake reviews, or forbidden content?"* / *"Jika user bebas daftar/posting/beri reputasi, apa aturan moderasi, anti-spam, dan konten terlarang (termasuk area abu-abu)?"* | P0 Moderation requirements (`MD-*`), rate limits, banned list, auto-hide threshold | Not applicable (closed internal tool) · Pre-publish admin review for high-visibility items + report/auto-hide (e.g., 3 reports) · Daily posting limits + proof required for claims · Automated moderation + human appeal |
+| **D9** | External Platforms & Manual-First Fallback | *"Which third-party platforms/APIs are involved, and can any heavy automation be semi-manual in MVP?"* / *"Integrasi pihak ketiga apa yang dipakai (IG, WA, QRIS/Payment, Email, AI), dan apakah ada yang lebih aman semi-manual dulu di MVP?"* | Verified Platform Limits section, manual-first MVP trade-off, failure fallback table | Self-contained in v1 · Semi-manual MVP (ready-to-post pack / manual proof check) → API automation in Phase 2 · Full API integration in v1 with retry queue & idempotency · Auth-only external provider (Google OAuth) |
+| **D7** | Edge Cases, Conflicts & Data Invariants | *"What happens on tricky cases: edits after approval, double clicks/webhooks, deleting referenced items, or expired listings/payments?"* / *"Bagaimana aturan untuk kasus rawan: edit setelah disetujui, klik ganda, hapus akun/data yang sudah dipakai transaksi, atau data kedaluwarsa?"* | Edge-case matrix, snapshot/re-review rules, soft-delete, integer/decimal precision | Re-review on critical edits + immutable historical IDs/snapshots · Optimistic locking / TTL reservation + auto-expiry · Soft-delete + cascade hide contact info · Strict idempotency keys on payments/posts |
+| **D8 / D11** | Legal/Brand Risks & Cold-Start Supply | *"Any legal/brand/affiliation sensitivities (privacy/UU PDP, campus/brand name, digital balance rules)—and how will you avoid launching to an empty screen?"* / *"Adakah risiko hukum/afiliasi merek (privasi/UU PDP, penggunaan nama kampus/brand, aturan saldo)—dan bagaimana rencana isi awal agar tidak sepi saat rilis?"* | Risks & Legal disclaimer section, cold-start launch plan, empty-state UX | Pre-seed 20–50 real listings/items before public launch · Guided onboarding + sample/demo data · Clear independent/non-affiliated disclaimer + privacy/ToS pages · Standard internal privacy only |
 
 ---
 
-### Round 4 — Architecture, UI Direction & Build Readiness (Dimensions 9 & 10)
-*Goal: Lock technical foundations, UI archetype, deployment constraints, and verification bar so the coding agent can execute without guessing.*
+### Round 4 — Architecture, UI Direction & Launch Readiness (Dimensions 10, 11 & 12)
+*Goal: Lock tech stack, mobile/desktop UX, hosting/backup budget, measurable KPIs, and human launch criteria.*
 
 | Dim | Focus | Sample Question (EN / ID) | What It Unlocks in PRD | Concrete Option Patterns |
 |---|---|---|---|---|
-| **D10** | Starting Point & Tech Stack | *"Starting from scratch, a starter template, or an existing repo? Any preferred tech stack?"* / *"Mulai dari nol, template starter, atau lanjutkan repo yang ada? Ada preferensi tech stack?"* | Tech stack table, template/repo boundary | Let agent recommend best fit · Next.js + TypeScript + Postgres/Supabase + Tailwind · React/Vite SPA + lightweight backend (FastAPI/Hono/Bun) · Mobile (React Native / Flutter) or Desktop (Tauri) |
-| **D9** | Platform, UI Archetype & Responsiveness | *"Where will users access it primarily, and what visual/layout style fits best?"* / *"Mayoritas diakses dari perangkat mana, dan arketipe tampilannya seperti apa?"* | Screen inventory, responsive breakpoints, UI direction | Desktop-first dense dashboard (tablet/mobile responsive) · Mobile-first / PWA (thumb-friendly, fast input) · Clean SaaS workspace + landing page · Minimalist internal utility (speed over decoration) |
-| **D10** | Hosting, Budget & Scale Constraints | *"What is your hosting target, budget tier, and expected initial load?"* / *"Target hosting, batas biaya (free tier vs berbayar), dan perkiraan skala awal?"* | Deployment topology, infra limits, caching/queue decisions | Free/Hobby tier (Vercel + Supabase/Neon/Firebase) · Self-hosted Docker / VPS · Local-first / SQLite single binary · Cloud production with managed queues/storage |
-| **D10** | Verification & Definition of Done | *"How strict should the coding agent's verification be per phase?"* / *"Seberapa ketat standar verifikasi coding agent di setiap fase?"* | Verification tasks in `ROADMAP_TASKS.md` | Build/typecheck + manual smoke checklist · Unit/integration tests for core business logic + seed script · Full E2E critical flow tests + security/authZ checks |
+| **D11** | Starting Point & Tech Stack | *"Starting from scratch, template, or existing repo? Any preferred stack or let the agent recommend?"* / *"Mulai dari nol, template, atau repo eksisting? Ada preferensi tech stack atau serahkan ke rekomendasi?"* | Tech stack table, `CONTRACTS.md` target, repo boundary | Agent recommends best fit · Next.js + TypeScript + Postgres/Supabase + Tailwind · Vite/React SPA + lightweight API (Hono/FastAPI/Bun) · Mobile (React Native/Flutter) or Desktop (Tauri) |
+| **D10** | Primary Device, UI Archetype & Speed | *"Mobile-first (`360px`) or desktop-first? What layout archetype fits best?"* / *"Utamakan HP dulu (`360px`) atau desktop dulu? Arketipe tampilannya seperti apa?"* | Screen inventory, mobile/desktop NFRs, image compression, OG share previews | Mobile-first thumb-friendly (< 2 min input, 360px full support) · Desktop-first dense dashboard (responsive mobile) · Hybrid public catalog/feed + admin panel · Minimalist utility tool |
+| **D11** | Hosting, Budget & Backup Readiness | *"What is your hosting budget tier, backup expectation, and solo-dev fallback if schedule slips?"* / *"Target hosting/budget, aturan backup data, dan bagian mana yang boleh digeser jika jadwal mepet?"* | Deployment topology, daily backup + restore test NFR, schedule cut plan | Free/Hobby tier (Vercel + Supabase/Neon/Firebase) + daily backup · Self-hosted VPS / Docker · Managed cloud production |
+| **D12** | Launch KPIs & Verification Bar | *"What 1–2 numbers prove v1 actually works in the first 30 days, and how strict should build verification be?"* / *"1–2 angka apa yang membuktikan v1 benar-benar hidup di 30 hari pertama, dan seberapa ketat standar verifikasi sebelum rilis?"* | Measurable Success KPIs (North Star + 30-day targets), Launch Checklist (`Siap diluncurkan jika`), Phase Verification Gates | North Star activity metric (e.g., % listings getting responses in 48h) + build/typecheck + manual launch checklist · Unit/integration tests on business/AuthZ rules + seed script · Full E2E critical flow tests |
 
 ---
 
 ## Part B: Domain-Specific Expansion Packs
 
-Pick 1–2 relevant packs and inject their sharpest questions into Rounds 2–3.
+Pick 1–2 matching packs and weave their sharpest probes into Rounds 2–3.
 
 ### 1. SaaS / Analytics Dashboard
-- **Metrics & Definitions:** What exact formulas define each KPI (e.g., gross vs net revenue, timezone cutoff, excluded statuses like `cancelled`/`refunded`)?
-- **Filtering & Export:** Required date presets, multi-filter combinations, and export format (CSV/PDF/Excel) with row limits?
-- **Data Freshness:** Real-time updates, on-demand refresh, or scheduled daily aggregation?
-- **Billing / Plan Limits (if SaaS):** Free vs Paid tiers, seat/usage limits, and grace-period behavior on failed renewal?
+- **KPI Formulas:** Exact calculation rules (gross vs net, timezone cutoff, excluded statuses like `cancelled`/`refunded`).
+- **Filtering & Export:** URL-persisted filters, date presets, CSV/PDF export limits.
+- **Data Freshness & Tiers:** Real-time vs scheduled aggregation; plan/seat limits and renewal grace period.
 
 ### 2. E-Commerce / POS / Booking
-- **Inventory & Slot Concurrency:** When is stock/slot deducted—at checkout click (with TTL lock, e.g., 15 min) or only upon payment confirmation?
-- **Historical Snapshots:** Confirm that `order_items` snapshots product `name`, `sku`, and `unit_price` at checkout so future catalog edits never corrupt past invoices.
-- **Payment & Proof Flow:** Automated gateway webhook (Midtrans/Xendit/Stripe) vs manual bank transfer (proof upload + admin verification + expiry timer)?
-- **Refunds, Voids & Receipts:** Partial refund vs full void rules, thermal/Bluetooth print vs WhatsApp/PDF receipt?
+- **Stock/Slot Concurrency:** Reserve on checkout (with TTL) vs deduct on payment confirmation.
+- **Historical Snapshots:** Freeze `product_name`, `sku`, and `unit_price` on line items at order time.
+- **Payment & Receipt Flow:** Gateway webhook (QRIS/Midtrans/Stripe) vs manual transfer proof + expiry; thermal print vs WhatsApp/PDF receipt.
 
-### 3. Internal Ops / Workflow / B2B Approval
-- **Approval Hierarchy & Delegation:** Single approver, multi-level sequential approval, or quorum? What if an approver is unavailable?
-- **Immutable Audit Trail:** Which actions must log `actor_id`, `timestamp`, `before_json`, `after_json`, and `reason`?
-- **SLAs & Reminders:** Are there deadlines, escalation alerts, or bulk batch actions (approve/export multiple rows)?
-- **Document Attachments:** Allowed MIME types, max file size, versioning/addendum rules?
+### 3. Marketplace / Forum / Community (e.g., Campus Classifieds, Menfess, Multi-Sided)
+- **Trust & Verification:** Open signup vs verified domain badge (e.g., `*.ac.id` exact subdomain check preventing `domain.ac.id.evil.com`), display name vs traceable profile history.
+- **Listing Lifecycle & Anti-Stale:** Auto-expiry (e.g., 60 days) + renewal, mark-as-sold behavior (close comments, remove from search, remove from Featured), permanent shareable Listing IDs (`LU-1024`) + WhatsApp/OG link previews.
+- **Moderation & Anti-Gaming:** Report threshold auto-hide (e.g., 3 unique reporters), daily post cap, banned-item & gray-area policy, anti-collusion rules on reputation/reviews (e.g., proof required + max 1 point per buyer-seller pair per 30 days + proof auto-deletion).
+- **Cold-Start Supply:** Pre-launch seeding plan (e.g., 30 real listings before public opening) and empty-search fallback (e.g., prompt to post a *"Wanted / Dicari"* listing).
 
-### 4. AI-Powered App / Agent / RAG
-- **Input/Output Contract:** Freeform chat, structured JSON extraction, document generation, or tool-calling automation?
-- **Latency & Streaming:** Stream tokens live, or run async background job with progress indicator & polling/webhooks?
-- **Cost, Quotas & Guardrails:** Token/request budget per user/day, model fallback chain, prompt-injection or PII redaction rules?
-- **Accuracy & Human-in-the-Loop:** Can AI output be edited/approved by humans before committing to DB, and how are citations/confidence shown?
+### 4. Internal Ops / Workflow / B2B Approval
+- **Approval Hierarchy & Delegation:** Single vs multi-step sequential approval; backup approver when someone is away.
+- **Immutable Audit Trail:** Log `actor_id`, `timestamp`, `before_json`, `after_json`, and `reason` on critical mutations.
+- **SLAs & Attachments:** SLA targets, allowed MIME types, max file size, versioning/addendum rules.
 
-### 5. Mobile / Offline-First / Field App
-- **Offline Capability:** Read-only cache, or full offline create/edit with sync queue and conflict resolution rule (server-wins / client-wins / manual merge)?
-- **Device Capabilities:** Camera/QR scan, GPS location, push notifications, biometric lock, Bluetooth printer?
-- **Distribution:** PWA (instant web install) vs Native App Store / Play Store build?
+### 5. AI-Powered App / Agent / RAG
+- **I/O & Latency:** Streaming text vs structured JSON vs async background job; human-in-the-loop edit/approval before DB commit.
+- **Cost, Quotas & Guardrails:** Daily token/request cap per user, model fallback chain, PII redaction & prompt-injection boundaries.
+- **Evaluation:** Grounding/citation checks and explicit fallback when confidence is low or API fails.
 
-### 6. Marketplace / Community / Multi-Sided Platform
-- **Supply vs Demand Flows:** Separate onboarding/dashboards for Providers/Sellers vs Buyers/Members?
-- **Trust, Verification & Moderation:** Manual admin approval for listings/accounts, report/block/flag system, spam/rate-limit protection?
-- **Search & Discovery:** Full-text search, faceted filters, geo/category sorting, pagination strategy (cursor vs offset)?
+### 6. Mobile / Offline-First / Field App
+- **Offline Sync & Conflicts:** Read-only cache vs offline write queue with conflict rule (server-wins / client-wins / merge).
+- **Device & Store Constraints:** Camera/GPS/Bluetooth/push permissions, EXIF GPS stripping on uploads, PWA vs App Store/Play Store review rules.
 
 ---
 
-## Part C: 12 Blind-Spot Stress-Test Probes (Active Users & Deep Audit)
+## Part C: 15 Blind-Spot Stress-Test Probes (Active Users & Deep Audit)
 
-When a user arrives with an already-detailed spec, scan it against these 12 traps and ask ONLY about the gaps that are missing or ambiguous:
+Scan any detailed user spec against these 15 traps and probe ONLY the missing or ambiguous ones:
 
-1. **The Snapshot Trap:** If a price, tax rate, user name, or category changes tomorrow, do historical records stay frozen?
-2. **The Double-Submit / Idempotency Trap:** What happens if a user double-clicks "Pay / Submit" or a webhook fires twice?
-3. **The Orphan / Delete Trap:** When a parent entity (product, user, category, workspace) is deleted, is it soft-deleted, blocked, or cascaded?
-4. **The Abandoned State Trap:** What cleans up stuck states (`pending_payment`, `uploading`, `draft`, `locked_slot`) after X minutes/hours?
-5. **The Cross-Tenant Leak Trap:** Is authorization checked at the resource/row level (not just "is logged in") on every read/write/download?
-6. **The Timezone & Currency Trap:** Are dates stored in UTC and displayed in local timezone (`Asia/Jakarta` etc.), and is money stored as integer smallest-unit (no floating-point drift)?
-7. **The Scale / Pagination Trap:** What happens when a table hits 10,000+ rows or a user uploads a 50MB file?
-8. **The Cold-Start / Seed Trap:** What initial data (admin account, default categories, roles, settings) must exist on Day 1 for the app to be usable?
-9. **The Partial Failure Trap:** If step 2 of a 3-step operation fails (e.g., DB saved, email/WA failed), does it rollback, retry via queue, or allow manual retry?
-10. **The Role Escalation / Account Lifecycle Trap:** How are staff invited, password-reset, suspended, or revoked immediately (session invalidation)?
-11. **The Search / Uniqueness Trap:** Are emails, SKUs, slugs, or invoice numbers case-insensitive unique, and what format/sequence do invoice numbers follow?
-12. **The Verification Trap:** Which 3–5 end-to-end journeys MUST pass automated/manual verification before calling v1 "done"?
+1. **The Snapshot & Permanent ID Trap:** If a price, user name, or listing changes/expires tomorrow, do past orders, invoices, or reputation links stay intact and traceable?
+2. **The Double-Submit / Idempotency Trap:** What stops duplicate orders, double token top-ups, or double external posts if a user clicks twice or a webhook retries?
+3. **The Post-Approval Edit Trap:** If a user edits a listing/submission *after* admin approval (e.g., swapping a clean item for a banned one on a Featured slot), does it re-enter review?
+4. **The Orphan / Account-Delete Trap:** When a user deletes their account or a parent item referenced in history, is contact info hidden while historical integrity/reputation remains safe?
+5. **The Abandoned State & Expiry Trap:** What cleans up stuck states (`pending_payment`, `featured_pin_30d`, `listing_60d`, `proof_retention_30d`) automatically?
+6. **The Cross-Tenant & Domain-Spoof Trap:** Is AuthZ enforced server-side at the row level (not just UI hiding), and are email-domain checks safe against spoofed subdomains (e.g., `unair.ac.id.evil.com`)?
+7. **The Decimal Money / Token & Timezone Trap:** Are currency/fractional tokens (e.g., `1.1 token`) stored in exact integer minor units (`11` tenths / `BIGINT` IDR) without float drift, and timestamps in UTC?
+8. **The Anti-Abuse & Collusion Trap:** What stops spam floods (daily post limits), fake reputation farming (pair cooldowns + proof), or mass-report brigading (unique reporter count)?
+9. **The Platform Hard-Limit Trap:** Have external API constraints (e.g., Instagram 50/day cap, JPEG-only, uneditable captions, 60-day token refresh; WhatsApp template limits) been checked and designed around?
+10. **The Partial Failure Trap:** If DB write succeeds but notification/external post fails, does it queue cleanly for retry without losing data or creating duplicates?
+11. **The Cold-Start / Empty-Screen Trap:** What real seed content, default admin/config, or onboarding flow ensures Day-1 visitors don't bounce from an empty app?
+12. **The Upload Privacy & Safety Trap:** Are uploads validated by MIME/size AND stripped of EXIF GPS metadata, with sensitive proofs kept private and auto-purged after retention?
+13. **The Bus-Factor & Moderation Queue Trap:** If a solo dev/admin is busy (e.g., exams/vacation) or reports spike, is there a backup moderator, manual fallback, and scope cut plan?
+14. **The Legal, Brand & Monetization Trust Trap:** Are privacy laws (e.g., UU PDP / GDPR), non-affiliation disclaimers, banned-content gray areas, and honest pricing/token UX addressed before launch?
+15. **The Human Launch-Readiness Trap:** Beyond *"code builds"*, what concrete 6–10 real-world checks must pass before opening the app to real users?

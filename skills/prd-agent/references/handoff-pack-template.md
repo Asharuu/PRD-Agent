@@ -1,12 +1,12 @@
-# Agent Handoff Pack Templates (`ROADMAP_TASKS.md` & `CONTRACTS.md`)
+# Agent Handoff Pack Templates (`ROADMAP_TASKS.md` & `CONTRACTS.md`) — v1.1
 
-> On-demand reference for `prd-agent`. Use these templates alongside `prd-template.md` so the main coding agent receives vertical-slice execution tasks, concrete API/data contracts, and a copy-pasteable kickoff prompt with zero guesswork.
+> On-demand reference for `prd-agent`. These companion files carry the strict engineering execution plan and API/DB/Env contracts so `PRD.md` stays crisp and easy for non-technical readers while the main coding agent still gets zero-ambiguity specs.
 
 ---
 
 ## File 1: `docs/prd/ROADMAP_TASKS.md`
 
-> **Vertical-Slice Rule:** Never dump 50 isolated mock-frontend tasks followed by 50 backend tasks. Organize work into runnable, testable **vertical slices** (`Phase 1` = First-Win end-to-end slice, `Phase 2..N` = incremental slices), with explicit `blockedBy` dependencies and verification tasks at the end of every phase.
+> **Vertical-Slice Rule:** Never dump 50 isolated mock-frontend tasks followed by 50 backend tasks. Combine a human-readable **Milestone & Cut Plan** with runnable, testable **vertical slices** (`Phase 0` = Foundation/Auth, `Phase 1` = First-Win end-to-end slice, `Phase 2..N` = incremental slices), explicit `blockedBy` dependencies, and verification gates.
 
 ```markdown
 # Roadmap & Execution Tasks — <Project Name>
@@ -16,65 +16,70 @@
 
 ---
 
-## Phase Overview
+## 1. Milestone Schedule & Cut Plan *(Aligned with Team Size & Timeline)*
 
-| Phase | Vertical Slice Goal | Mapped Features | Exit Criteria (Runnable Milestone) |
+| Window | Focus | Shippable Outcome | Non-Code Parallel Work (If Any) |
 | :--- | :--- | :--- | :--- |
-| **Phase 0** | Foundation, Schema, Seed & Auth | `F-01` | App boots cleanly, DB migrated + seeded, login & role guard verified. |
-| **Phase 1** | First-Win End-to-End Slice | `F-02, F-03` | Core First-Win user journey works end-to-end with real persistence. |
-| **Phase 2** | Core Operations & Management | `F-04, F-05` | Secondary CRUD, filtering, state transitions, and edge-case guards verified. |
-| **Phase 3** | Polish, Hardening & Operational Readiness | `All` | Responsive checks, empty/error states, AuthZ tests, build/lint clean. |
+| **Week 1 / Phase 0–1** | Foundation, Auth, Core Creation & Detail | First-Win record can be created & viewed end-to-end | `<e.g., Setup external account; interview 5–10 users>` |
+| **Week 2 / Phase 2** | Discovery, Search/Filter & Core Interaction | End-to-end core loop works for both sides | `<e.g., Draft rules/ToS/privacy copy>` |
+| **Week 3 / Phase 3** | Admin Review, Moderation & Special Flows | Moderation & review queues work end-to-end | `<e.g., Recruit backup moderator>` |
+| **Week 4 / Phase 4** | Secondary P0, Beta Test (10–15 users), Seed & Launch | All `P0` verified, backup restore tested, cold-start seeded | `<e.g., Populate 30 initial real entries>` |
+
+- **Schedule Cut / Fallback Rule:** <Explicitly state what may move to +1 week if behind schedule vs what MUST NOT be cut (e.g., AuthZ & Moderation).>
+- **Post-MVP Graduation Gates:**
+  - **Phase 2 (`P1`):** Start when MVP is stable in production.
+  - **Phase 3 (`P2`):** Start when `<measurable adoption trigger from PRD Section 12>` is met.
 
 ---
 
-## Detailed Task DAG
+## 2. Detailed Vertical-Slice Task DAG
 
-### Phase 0 — Foundation, Schema & Auth
-| Task ID | Title | Layer | Feature | Blocked By | Concrete Deliverable | Verification Step |
+### Phase 0 — Foundation, Schema, Seed & Auth
+| Task ID | Title | Layer | Req IDs | Blocked By | Concrete Deliverable | Verification Step |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `T-001` | Project setup & env validation | `Infra` | `Core` | `None` | Project scaffold (or brownfield check), `.env.example`, startup env schema check | App boots cleanly with valid env; fails fast with clear message if required key missing |
-| `T-002` | Database schema, constraints & seed | `DB` | `Core` | `T-001` | Initial migration matching `CONTRACTS.md` + idempotent `seed` script | Migration runs cleanly from scratch; seed creates default admin/master data |
-| `T-003` | Authentication & role guard middleware | `Fullstack` | `F-01` | `T-002` | Login/logout flow, session handling, server-side role/tenant guard | Valid user logs in; unauthorized role receives `403`; unauth receives `401`/redirect |
+| `T-001` | Project setup & env validation | `Infra` | `Core` | `None` | Scaffold (or brownfield check), `.env.example`, startup env validator | App boots cleanly with valid env; fails fast with clear error if required key missing |
+| `T-002` | Database schema, constraints & seed | `DB` | `Core` | `T-001` | Initial migration matching `CONTRACTS.md` + idempotent `seed` script | Migration runs cleanly from scratch; seed creates default admin/config/categories |
+| `T-003` | Authentication & server-side AuthZ guard | `Fullstack` | `AK-1..2` | `T-002` | Login/logout, session handling, server-side role/owner/domain guard | Valid login works; spoofed domain rejected; unauthorized request gets `401`/`403` |
 
 **Phase 0 Verification Gate:**
-- [ ] Clean build / typecheck passes.
-- [ ] Seeded credentials log in and protected routes reject unauthorized access.
+- [ ] Clean build & typecheck pass.
+- [ ] Seeded admin & normal user log in; server rejects unauthorized mutations and admin routes.
 
 ---
 
 ### Phase 1 — First-Win End-to-End Slice
-| Task ID | Title | Layer | Feature | Blocked By | Concrete Deliverable | Verification Step |
+| Task ID | Title | Layer | Req IDs | Blocked By | Concrete Deliverable | Verification Step |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `T-101` | <Core API/Action + Validation> | `Backend` | `F-02` | `T-003` | Endpoint/action per `CONTRACTS.md` with AuthZ & invariant checks | Valid payload persists; invalid/unauth returns documented error code |
-| `T-102` | <Primary Screen + States> | `Frontend` | `F-02` | `T-101` | UI wired to real API with loading, empty, error, and inline validation states | Full First-Win journey works on desktop & mobile (`360px+`) |
-| `T-103` | <Edge-case & State Transition Guard> | `Fullstack` | `F-03` | `T-101` | Atomic transaction / idempotency / snapshot enforcement | Double-submit and invalid state transition are safely rejected |
+| `T-101` | <Core API/Action + Validation + Permanent ID> | `Backend` | `CR-1` | `T-003` | Endpoint/action per `CONTRACTS.md` with AuthZ, upload safety & invariants | Valid payload persists; invalid/unauth returns documented error code |
+| `T-102` | <Primary Screen (Mobile 360px+) + All States> | `Frontend` | `CR-1` | `T-101` | UI wired to real API with loading, empty, error, and inline validation states | First-Win flow completes cleanly on `360px` mobile & desktop |
+| `T-103` | <State Transition & Edge-Case Guards> | `Fullstack` | `CR-2` | `T-101` | Atomic transaction / idempotency / snapshot / re-review guards | Double-submit and invalid transitions are safely rejected |
 
 **Phase 1 Verification Gate:**
-- [ ] Every acceptance criterion in `F-02` and `F-03` passes end-to-end against real DB.
+- [ ] Every mapped `Done when` / `Selesai jika` condition in `PRD.md` passes against real DB.
 - [ ] Zero console/server errors; build & lint pass.
 
 ---
 
-### Phase 2..N — <Repeat Pattern per Remaining Phase>
-...
+### Phase 2..N — <Repeat Vertical-Slice Pattern for Remaining P0 Modules, Moderation & Launch Prep>
+- Include a dedicated **Moderation / Abuse Guard** task and a **Backup Restore & Launch Readiness Audit** task before marking MVP complete.
 
 ---
 
-## Main Coding Agent Kickoff Prompt (Copy-Paste Ready)
+## 3. Main Coding Agent Kickoff Prompt (Copy-Paste Ready)
 
-> Hand this prompt directly to your main coding agent to start building with zero ambiguity:
+> Hand this prompt directly to your main coding agent (Antigravity, Codex CLI, Claude Code, etc.) to start building with zero ambiguity:
 
 ```text
-Read the approved specification pack before writing any code:
+Read the approved specification pack completely before writing any code:
 1. docs/prd/PRD.md
 2. docs/prd/CONTRACTS.md
 3. docs/prd/ROADMAP_TASKS.md
 
 Execution Rules:
-- Follow the tech stack, AuthZ matrix, state machine rules, data invariants, and Out-of-Scope boundaries strictly—do not invent unrequested features or bypass server-side authorization.
-- Implement strictly phase-by-phase following the Task DAG in ROADMAP_TASKS.md, starting with Phase 0 and Phase 1.
-- After completing each phase, run its Verification Gate (typecheck/build, migrations/seed, and functional verification of acceptance criteria) and report results before proceeding to the next phase.
-- If any requirement conflicts with the codebase or an assumption in Section 11 needs clarification, stop and ask before guessing.
+- Follow the product principles, numbered business rules, AuthZ matrix, state machines, moderation/safety rules, data invariants, and Out-of-Scope boundaries strictly. Never invent unrequested features or bypass server-side authorization.
+- Check Section 13 (Open Decisions) and any inline [Proposed]/[Usulan] tags in PRD.md; if a decision is still unresolved and blocks implementation, ask before guessing.
+- Implement strictly phase-by-phase following the vertical-slice Task DAG in ROADMAP_TASKS.md, starting with Phase 0 and Phase 1.
+- After completing each phase, run its Verification Gate (typecheck/build, migrations/seed, and functional verification of every mapped Done-when condition) and report results before moving to the next phase.
 ```
 ```
 
@@ -87,7 +92,7 @@ Execution Rules:
 ```markdown
 # Technical Contracts — <Project Name>
 
-> Concrete API/Action, Database, and Environment contracts derived from [PRD.md](./PRD.md). Coding agents must implement these exact contracts (or update this document first if a change is approved).
+> Concrete API/Action, Database, Upload, and Environment contracts derived from [PRD.md](./PRD.md). Keeps heavy technical schemas cleanly separated from human-readable product specs. Coding agents must implement these exact contracts (or update this document first when a change is approved).
 
 ---
 
@@ -95,52 +100,79 @@ Execution Rules:
 
 | ID | Method & Route / Action Name | Auth & Allowed Roles | Purpose | Idempotency / Rate Limit |
 | :--- | :--- | :--- | :--- | :--- |
-| `API-01` | `POST /api/<resource>` | `Auth: Admin, Staff` | Create `<resource>` | `<Idempotency-Key or unique constraint>` |
-| `API-02` | `GET /api/<resource>` | `Auth: All (scoped)` | Paginated list with filters | `Standard` |
-| `API-03` | `PATCH /api/<resource>/:id/status` | `Auth: Admin` | Execute state transition | `<Optimistic lock / state guard>` |
+| `API-01` | `POST /api/<resource>` | `Auth: Member, Admin` | Create `<resource>` | `<Rate limit e.g., 5/day; Idempotency-Key>` |
+| `API-02` | `GET /api/<resource>` | `Public / Scoped` | Paginated list with URL filters | `Standard` |
+| `API-03` | `PATCH /api/<resource>/:id/status` | `Owner or Admin` | Execute state transition | `<State guard / optimistic lock>` |
 
 ### Contract Details
 
 #### `API-01`: `POST /api/<resource>`
-- **Guard:** Require authenticated session + `role in ['admin', 'staff']` + scope check (`tenant_id`).
+- **Server Guard:** Authenticated session + role/status check (not blocked) + daily rate limit check.
 - **Request Body:**
 ```json
 {
-  "field_a": "string (required, 1..120 chars)",
-  "amount_minor": 150000
+  "title": "string (required, 3..120 chars)",
+  "price_minor": 85000,
+  "is_negotiable": true
 }
 ```
 - **Success Response (`201 Created`):**
 ```json
 {
   "id": "uuid",
-  "status": "pending",
-  "created_at": "2026-01-01T00:00:00Z"
+  "public_code": "LU-1024",
+  "status": "active",
+  "created_at": "2026-12-23T00:00:00Z"
 }
 ```
 - **Error Responses:**
   - `400 VALIDATION_ERROR` — field-level details map `{ field: message }`
-  - `401 UNAUTHORIZED` / `403 FORBIDDEN`
-  - `409 CONFLICT` — duplicate unique key or insufficient stock/invalid state
+  - `401 UNAUTHORIZED` / `403 FORBIDDEN` (or `ACCOUNT_BLOCKED`)
+  - `409 CONFLICT` — duplicate key, invalid state transition, or quota exceeded
+  - `429 RATE_LIMITED` — daily/burst cap exceeded with clear retry hint
 
-*(Repeat concise contract blocks for all critical write/query endpoints or Server Actions.)*
+*(Repeat concise contract blocks for all critical write, query, moderation, and webhook endpoints.)*
 
 ---
 
-## 2. Database Schema & Constraints Spec
+## 2. Database Schema, ER & Invariants
+
+```mermaid
+erDiagram
+    USERS ||--o{ RECORDS : owns
+    USERS {
+        uuid id PK
+        string email UK
+        string role
+        boolean is_blocked
+        timestamp created_at
+    }
+    RECORDS {
+        uuid id PK
+        string public_code UK
+        uuid user_id FK
+        string status
+        bigint amount_minor
+        timestamp expires_at
+        timestamp deleted_at
+        timestamp created_at
+    }
+```
 
 ### Table: `<table_name>`
 | Column | Type | Constraints | Purpose / Invariant |
 | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PK, DEFAULT gen_random_uuid()` | Primary identifier |
-| `tenant_id` | `UUID` | `FK -> tenants.id, NOT NULL, INDEX` | Multi-tenant isolation key |
-| `status` | `TEXT / ENUM` | `NOT NULL, CHECK (...)` | Controlled by Section 5.2 state machine |
-| `amount_minor` | `BIGINT` | `NOT NULL, CHECK (amount_minor >= 0)` | Integer smallest currency unit |
+| `id` | `UUID` | `PK, DEFAULT gen_random_uuid()` | Internal immutable identifier |
+| `public_code` | `TEXT` | `UNIQUE, NOT NULL` | Permanent shareable ID (never reused) |
+| `user_id` | `UUID` | `FK -> users.id, NOT NULL, INDEX` | Ownership / AuthZ isolation |
+| `status` | `TEXT / ENUM` | `NOT NULL, CHECK (...)` | Controlled by PRD Section 6.2 state machine |
+| `amount_minor` | `BIGINT` | `NOT NULL, CHECK (amount_minor >= 0)` | Exact integer smallest unit (zero float drift) |
 | `deleted_at` | `TIMESTAMPTZ` | `NULL` | Soft-delete marker |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL, DEFAULT now()` | UTC creation timestamp |
+| `created_at` | `TIMESTAMPTZ` | `NOT NULL, DEFAULT now()` | UTC timestamp |
 
-- **Composite Indexes & Uniqueness:** `<e.g., UNIQUE (tenant_id, lower(sku)) WHERE deleted_at IS NULL>`
-- **Seed Data Requirements:** `<Exact records created by seed script: admin account, default statuses/categories, optional demo rows.>`
+- **Composite Indexes & Uniqueness:** `<e.g., UNIQUE (reporter_id, target_type, target_id) for 1-report-per-account>`
+- **Upload & Retention Rules:** `<Allowed MIME types (JPEG/PNG/WebP), max file size, EXIF GPS strip, private signed URL + auto-purge job for sensitive proofs>`
+- **Seed Data Requirements:** `<Admin account, default categories/locations, initial dynamic settings row (quotas/durations)>`
 
 ---
 
@@ -150,5 +182,5 @@ Execution Rules:
 | :--- | :--- | :--- | :--- | :--- |
 | `DATABASE_URL` | `Yes` | `Server` | Primary database connection string | Local Docker Postgres / Supabase pooler |
 | `AUTH_SECRET` | `Yes` | `Server` | Session signing secret (min 32 chars) | `openssl rand -base64 32` |
-| `<EXTERNAL_API_KEY>` | `<Yes / Optional>` | `Server` | `<Integration purpose>` | `<Provider dashboard; fallback if omitted in dev>` |
+| `<EXTERNAL_API_KEY>` | `<Yes / Optional>` | `Server` | `<Integration purpose>` | `<Provider dashboard; manual fallback if omitted>` |
 ```
