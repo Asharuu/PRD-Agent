@@ -2,13 +2,13 @@
 
 # PRD-Agent
 
-### Interactive, gap-eliminating PRD discovery skill that interviews passive and active builders in adaptive rounds and outputs a human-readable, execution-ready Agent Handoff Pack.
+### Interactive, gap-eliminating PRD and Technical Design discovery skill that interviews passive and active builders in adaptive rounds and outputs a human-readable, execution-ready Agent Handoff Pack.
 
-**1 core skill · 3 modular references · 12-dimension coverage · 6 domain packs · 15 blind-spot stress tests · zero runtime dependencies**
+**1 core skill · 3 modular references · 12-dimension coverage · 6 domain packs · 18 blind-spot stress tests · zero runtime dependencies**
 
 [![Antigravity Skill](https://img.shields.io/badge/Antigravity-Skill-2563EB?style=flat-square&logo=google)](skills/prd-agent/SKILL.md)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent_Skills-Cross--Agent-0F172A?style=flat-square)](skills/prd-agent/SKILL.md)
-[![Version](https://img.shields.io/badge/Version-1.1.0-6366F1?style=flat-square)](plugin.json)
+[![Version](https://img.shields.io/badge/Version-1.2.0-6366F1?style=flat-square)](plugin.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 
 **[English](#english) · [Bahasa Indonesia](#bahasa-indonesia)**
@@ -29,10 +29,10 @@
 
 | Component | Path | Purpose |
 | :--- | :--- | :--- |
-| **`prd-agent`** *(core skill)* | [SKILL.md](skills/prd-agent/SKILL.md) | Adaptive interview engine, Greenfield/Brownfield detection, manual-first scope pushback, plain-language + contract audience split, alignment gate, and self-audit checklist |
-| **Question Bank** | [question-bank.md](skills/prd-agent/references/question-bank.md) | 12-dimension round taxonomy, 6 domain expansion packs (SaaS, E-Commerce/POS, Marketplace/Community, Internal Ops, AI, Mobile/Offline), and 15 blind-spot probes |
-| **PRD Blueprint** | [prd-template.md](skills/prd-agent/references/prd-template.md) | 15-section plain-language `PRD.md` template: competitor benchmarks, product principles, numbered business rules, AuthZ matrix, state machines, moderation/anti-abuse, verified platform limits, inline `[Proposed]`/`[Usulan]` markers, open decisions with deadlines, and launch checklist |
-| **Handoff Pack Blueprint** | [handoff-pack-template.md](skills/prd-agent/references/handoff-pack-template.md) | Milestone & cut plan + data-driven graduation gates + vertical-slice `ROADMAP_TASKS.md` (`blockedBy` DAG + kickoff prompt) and technical `CONTRACTS.md` (API/action, DB/ER, and `.env` contracts) |
+| **`prd-agent`** *(core skill)* | [SKILL.md](skills/prd-agent/SKILL.md) | Adaptive interview engine, Greenfield/Brownfield/Revision detection, manual-first & stage-based realism, provider footgun audit, alignment gate, and self-audit checklist |
+| **Question Bank** | [question-bank.md](skills/prd-agent/references/question-bank.md) | 12-dimension round taxonomy, 6 domain expansion packs (SaaS, E-Commerce/POS, Marketplace/Community, Internal Ops, AI, Mobile/Offline), and 18 blind-spot probes |
+| **PRD Blueprint** | [prd-template.md](skills/prd-agent/references/prd-template.md) | 15-section plain-language `PRD.md` template: competitor benchmarks, product principles, numbered business rules, moderation/anti-abuse, verified platform limits, inline `[Proposed]`/`[Usulan]` tags, open decisions with deadlines, and launch checklist |
+| **Handoff Pack Blueprint** | [handoff-pack-template.md](skills/prd-agent/references/handoff-pack-template.md) | Complete `TECH_DESIGN.md` (locked vs replaceable stack, system invariants, provider footguns, bug-prone rules, media/egress pipeline, API/DB/`.env` contracts, cost/ToS/break-even/backup, automated security tests), `ROADMAP_TASKS.md` (Human Prerequisites + sequential Stage 1 + vertical-slice DAG + Kickoff Prompt), and `CHANGELOG.md` |
 
 <a id="en-workflow"></a>
 ### How It Works
@@ -44,10 +44,11 @@
    - **3 Intensity Modes:** `Quick` (1–2 rounds), `Standard` *(default, 3–4 rounds)*, and `Deep Audit` (4–5 rounds).
 3. **Interactive Rounds (`3–4` questions/round):** Uses interactive multiple-choice cards (`ask_question` when available, clean numbered fallback otherwise) with progress tracking and active scope pushback when v1 gets overloaded.
 4. **Pre-PRD Alignment Gate:** Presents locked scope, key decisions, and an explicit **Assumptions Register** for any skipped items before writing files.
-5. **Execution-Ready Handoff Pack (`docs/prd/`):**
-   - `docs/prd/PRD.md` — Plain-language 15-section specification readable by non-technical stakeholders (with inline `[Proposed]`/`[Usulan]` tags, open decisions with deadlines, and a human launch readiness checklist).
-   - `docs/prd/ROADMAP_TASKS.md` — Milestone/cut plan, data-driven phase graduation gates, vertical-slice Task DAG (`blockedBy`), verification gates, and a copy-pasteable kickoff prompt for the main coding agent.
-   - `docs/prd/CONTRACTS.md` — Concrete API/action shapes, AuthZ guards, DB/ER constraints/indexes, upload safety rules, and `.env.example` contract (keeping heavy schemas out of `PRD.md`).
+5. **Execution-Ready 3-File Handoff Pack (`docs/prd/`):**
+   - `docs/prd/PRD.md` — Pure, plain-language Product & Policy specification readable by non-technical stakeholders (with inline `[Proposed]`/`[Usulan]` tags, open decisions with deadlines, and a human launch readiness checklist).
+   - `docs/prd/TECH_DESIGN.md` — Plain-language Technical Design + Contracts: locked vs replaceable stack, 3–5 system-wide invariants, provider security footguns, `Bug-Prone Rules` enforcement, media/egress pipeline, API/DB/`.env` contracts, free-tier/commercial-ToS/break-even math, backup plan, high-impact automated tests, and technical unknowns.
+   - `docs/prd/ROADMAP_TASKS.md` — Human Prerequisites checklist (`What You Need to Prepare`), sequential Stage 1 steps (`Done when`), vertical-slice Task DAG (`blockedBy`), phase graduation gates, and a copy-pasteable kickoff prompt for the main coding agent.
+   - `docs/prd/CHANGELOG.md` *(created/updated whenever iterating across PRD/Tech Design versions)*.
 
 <a id="en-layout"></a>
 ### Repository Layout
@@ -119,7 +120,7 @@ cp -r /tmp/prd-agent/skills/prd-agent ~/.codex/skills/
 ```text
 Use prd-agent. I want to build a web app with a sales and inventory dashboard for my small retail shop.
 ```
-Expected behavior: Scans workspace, launches Round 1 with 3–4 concrete multiple-choice questions + `(Recommended)` defaults, walks through up to 4 rounds, confirms assumptions, and writes `docs/prd/PRD.md`, `docs/prd/ROADMAP_TASKS.md`, and `docs/prd/CONTRACTS.md`.
+Expected behavior: Scans workspace, launches Round 1 with 3–4 concrete multiple-choice questions + `(Recommended)` defaults, walks through up to 4 rounds, confirms assumptions, and writes `docs/prd/PRD.md`, `docs/prd/TECH_DESIGN.md`, and `docs/prd/ROADMAP_TASKS.md`.
 
 #### 2. Active / Detailed Spec (Blind-Spot Stress Test)
 ```text
@@ -178,10 +179,10 @@ Yes. `SKILL.md` includes a structured numbered-card text fallback with `[Recomme
 
 | Komponen | Lokasi | Fungsi |
 | :--- | :--- | :--- |
-| **`prd-agent`** *(skill utama)* | [SKILL.md](skills/prd-agent/SKILL.md) | Mesin wawancara adaptif, deteksi Greenfield/Brownfield, *scope pushback* & opsi *manual-first*, pemisahan bahasa awam vs kontrak teknis, gerbang konfirmasi pra-PRD, dan audit mandiri |
-| **Question Bank** | [question-bank.md](skills/prd-agent/references/question-bank.md) | Taksonomi wawancara 12 dimensi, 6 paket ekspansi domain (SaaS, E-Commerce/POS, Marketplace/Komunitas, Ops Internal, AI, Mobile/Offline), dan 15 probe uji celah |
-| **Blueprint PRD** | [prd-template.md](skills/prd-agent/references/prd-template.md) | Template `PRD.md` 15 bagian ramah orang awam: rujukan kompetitor, prinsip produk, aturan bisnis bernomor, Matriks AuthZ, State Machine, moderasi/anti-spam, batasan platform terverifikasi, tanda `[Usulan]` inline, keputusan terbuka ber-tenggat, dan checklist siap rilis |
-| **Blueprint Handoff Pack** | [handoff-pack-template.md](skills/prd-agent/references/handoff-pack-template.md) | Template `ROADMAP_TASKS.md` (jadwal mingguan + *cut plan* + syarat fase berbasis data + DAG `blockedBy` + *Kickoff Prompt*) dan `CONTRACTS.md` (kontrak API/action, DB/ER, dan `.env`) |
+| **`prd-agent`** *(skill utama)* | [SKILL.md](skills/prd-agent/SKILL.md) | Mesin wawancara adaptif, deteksi Greenfield/Brownfield/Revisi, opsi *manual-first* & per-tahap, audit *footgun* provider, gerbang konfirmasi pra-PRD, dan audit mandiri |
+| **Question Bank** | [question-bank.md](skills/prd-agent/references/question-bank.md) | Taksonomi wawancara 12 dimensi, 6 paket ekspansi domain (SaaS, E-Commerce/POS, Marketplace/Komunitas, Ops Internal, AI, Mobile/Offline), dan 18 probe uji celah |
+| **Blueprint PRD** | [prd-template.md](skills/prd-agent/references/prd-template.md) | Template `PRD.md` 15 bagian ramah orang awam: rujukan kompetitor, prinsip produk, aturan bisnis bernomor, moderasi/anti-spam, batasan platform terverifikasi, tanda `[Usulan]` inline, keputusan terbuka ber-tenggat, dan checklist siap rilis |
+| **Blueprint Handoff Pack** | [handoff-pack-template.md](skills/prd-agent/references/handoff-pack-template.md) | Template `TECH_DESIGN.md` (stack terkunci vs pelengkap, invarian global, *footgun* provider, *aturan rawan salah*, pipeline media/egress, kontrak API/DB/`.env`, biaya/ToS/*break-even*/backup, tes keamanan otomatis), `ROADMAP_TASKS.md` (*Yang Perlu Kamu Siapkan* + Tahap 1 + DAG `blockedBy` + *Kickoff Prompt*), dan `CHANGELOG.md` |
 
 <a id="id-workflow"></a>
 ### Cara Kerja
@@ -193,10 +194,11 @@ Yes. `SKILL.md` includes a structured numbered-card text fallback with `[Recomme
    - **3 Mode Intensitas:** `Quick` (1–2 ronde), `Standard` *(default, 3–4 ronde)*, dan `Deep Audit` (4–5 ronde).
 3. **Wawancara Bertahap (`3–4` pertanyaan/ronde):** Menggunakan kartu pilihan ganda interaktif (`ask_question` bila tersedia, atau kartu teks bernomor sebagai fallback) dengan penanda progres ronde dan peringatan aktif jika scope v1 terlalu bengkak.
 4. **Gerbang Keselarasan Pra-PRD:** Menampilkan ringkasan scope terkunci, keputusan teknis, serta **Assumptions Register** untuk setiap poin yang dilewati sebelum menulis file akhir.
-5. **Output Agent Handoff Pack (`docs/prd/`):**
-   - `docs/prd/PRD.md` — Dokumen spesifikasi 15 bagian berbahasa lugas yang mudah dipahami orang awam (dilengkapi penanda `[Usulan]` inline, tabel keputusan terbuka ber-tenggat, dan checklist *Siap diluncurkan jika*).
-   - `docs/prd/ROADMAP_TASKS.md` — Rencana mingguan + *cut plan*, syarat lanjut fase berbasis data (`Mulai jika`), fase *vertical slice* dengan dependensi `blockedBy`, gerbang verifikasi, dan *Kickoff Prompt* siap tempel untuk coding agent utama.
-   - `docs/prd/CONTRACTS.md` — Kontrak endpoint/server action, guard AuthZ, skema DB/ER/index, keamanan upload, dan kontrak `.env.example` (dipisah agar `PRD.md` tetap bersih dibaca non-teknis).
+5. **Output Agent Handoff Pack 3 File (`docs/prd/`):**
+   - `docs/prd/PRD.md` — Dokumen Produk & Kebijakan 15 bagian berbahasa lugas yang mudah dipahami orang awam (tanda `[Usulan]` inline, keputusan terbuka ber-tenggat, dan checklist *Siap diluncurkan jika*).
+   - `docs/prd/TECH_DESIGN.md` — Rancangan Teknis & Kontrak lengkap: stack terkunci vs pelengkap, 3–5 invarian global, *footgun* keamanan provider, tabel *Aturan yang Rawan Salah*, pipeline media/egress, kontrak API/DB/`.env`, hitungan paket gratis/ToS komersial/*break-even*/backup, tes otomatis kritis, dan daftar *Belum Pasti*.
+   - `docs/prd/ROADMAP_TASKS.md` — Checklist *Yang Perlu Kamu Siapkan* (prasyarat manusia), langkah berurutan Tahap 1 (`Selesai jika`), Task DAG *vertical slice* (`blockedBy`), syarat pindah fase (`Mulai jika`), dan *Kickoff Prompt* siap tempel untuk coding agent utama.
+   - `docs/prd/CHANGELOG.md` *(dibuat/diperbarui saat merevisi versi PRD/Rancangan Teknis)*.
 
 <a id="id-layout"></a>
 ### Struktur Repositori
@@ -268,7 +270,7 @@ cp -r /tmp/prd-agent/skills/prd-agent ~/.codex/skills/
 ```text
 Pakai skill prd-agent. Aku mau bikin website yang ada dashboard penjualan dan stok untuk toko kecilku.
 ```
-Hasil: Agent melakukan scan workspace, memulai Ronde 1 berisi 3–4 pertanyaan pilihan ganda konkret dengan `(Recommended)`, memandu hingga 4 ronde, meminta konfirmasi asumsi, lalu membuat `docs/prd/PRD.md`, `docs/prd/ROADMAP_TASKS.md`, dan `docs/prd/CONTRACTS.md`.
+Hasil: Agent melakukan scan workspace, memulai Ronde 1 berisi 3–4 pertanyaan pilihan ganda konkret dengan `(Recommended)`, memandu hingga 4 ronde, meminta konfirmasi asumsi, lalu membuat `docs/prd/PRD.md`, `docs/prd/TECH_DESIGN.md`, dan `docs/prd/ROADMAP_TASKS.md`.
 
 #### 2. Brief Lengkap / Uji Celah (User Aktif)
 ```text
